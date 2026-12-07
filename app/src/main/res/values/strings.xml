@@ -1,29 +1,188 @@
 <resources>
-    <string name="app_name">WithdrawWise</string>
-    <string name="title_activity_maps">MapsActivity</string>
-    <string name="user_name">User Name</string>
-    <string name="user_bank">Bank Name</string>
-    <string name="chart_label">Withdrawals by months:</string>
-    <string name="statistics_label">Statistics:</string>
-    <string name="total_amount_label">Total Amount:</string>
-    <string name="lost_in_fees_label">Lost in Fees:</string>
-    <string name="local_withdrawals_label">Local Bank:</string>
-    <string name="foreign_withdrawals_label">Foreign Bank:</string>
+    <string name="app_name" translatable="false">WithdrawWise</string>
 
-    <string name="total_amount_data">%1$s$</string>
-    <string name="lost_in_fees_data">%1$s$</string>
-    <string name="local_withdrawals_data">%1$s Withdrawals</string>
-    <string name="foreign_withdrawals_data">%1$s Withdrawals</string>
+    <!-- Navigation -->
+    <string name="nav_map">Map</string>
+    <string name="nav_history">History</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_profile">Profile</string>
 
-    <string name="atm_name">ATM Full Name:\n%1$s</string>
-    <string name="atm_bank_local">Bank Name:\n%1$s (Local)</string>
-    <string name="atm_bank_foreign">Bank Name:\n%1$s (Foreign)</string>
-    <string name="atm_fee_local">Withdrawal Fee does not apply</string>
-    <string name="atm_fee_foreign">Withdrawal Fee: %1$s %2$s</string>
-    <string name="enter_amount_label">Enter amount below</string>
-    <string name="log_withdrawal_btn">Log Withdrawal</string>
+    <!-- Placeholders (replaced feature by feature) -->
+    <string name="placeholder_history_title">No withdrawals yet</string>
+    <string name="placeholder_history_message">Withdrawals you log will show up here, grouped by month.</string>
+    <string name="placeholder_insights_title">Insights need some data</string>
+    <string name="placeholder_insights_message">Log a few withdrawals and we will show where your money goes.</string>
 
-    <string name="add_btn">Add</string>
-    <string name="info_btn">Info</string>
-    <string name="profile_btn">Profile</string>
+    <!-- Common -->
+    <string name="action_back">Back</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_undo">Undo</string>
+    <string name="fee_free">Free</string>
+    <plurals name="bank_free_atms">
+        <item quantity="one">Free at %d ATM in Ljubljana</item>
+        <item quantity="other">Free at %d ATMs in Ljubljana</item>
+    </plurals>
+
+    <!-- Permissions -->
+    <string name="permission_allow">Allow</string>
+    <string name="permission_granted">Granted</string>
+    <string name="permission_location_title">Location</string>
+    <string name="permission_location_body">Find the closest free ATM around you.</string>
+    <string name="permission_notifications_title">Notifications</string>
+    <string name="permission_notifications_body">Weekly and monthly fee summaries.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_title">Withdraw smarter.\nKeep your fees.</string>
+    <string name="onboarding_welcome_body">See what every ATM in Ljubljana costs with your card, find the nearest free one and track where your money goes.</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_finish">Start saving</string>
+    <string name="onboarding_bank_title">Which bank is your card from?</string>
+    <string name="onboarding_bank_body">We use it to colour every ATM by what it costs you.</string>
+    <string name="onboarding_finish_title">Almost there</string>
+    <string name="onboarding_finish_body">Tell us what to call you and choose what WithdrawWise may use.</string>
+    <string name="onboarding_name_hint">Your first name (optional)</string>
+    <string name="onboarding_change_later">You can change all of this later in your profile.</string>
+
+    <!-- Profile -->
+    <string name="profile_greeting">Hi, %1$s</string>
+    <string name="profile_greeting_anonymous">Hi there</string>
+    <plurals name="profile_withdrawal_count">
+        <item quantity="one">%d withdrawal logged</item>
+        <item quantity="other">%d withdrawals logged</item>
+    </plurals>
+    <string name="profile_section_card">Your card</string>
+    <string name="profile_pick_bank">Pick your bank</string>
+    <string name="profile_name">Name</string>
+    <string name="profile_name_empty">Not set</string>
+    <string name="profile_section_appearance">Appearance</string>
+    <string name="profile_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="profile_section_notifications">Notifications</string>
+    <string name="profile_weekly_summary">Weekly summary</string>
+    <string name="profile_weekly_summary_body">Every Monday: what you withdrew and paid in fees.</string>
+    <string name="profile_monthly_summary">Monthly report</string>
+    <string name="profile_monthly_summary_body">On the 1st: last month at a glance.</string>
+    <string name="profile_section_about">About</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_demo_data">Demo data</string>
+    <string name="profile_demo_data_body">ATM locations and fees are illustrative and do not reflect real bank price lists.</string>
+    <string name="profile_licenses">Open-source licences</string>
+    <string name="profile_licenses_body" translatable="false">Poppins (SIL OFL 1.1) · Material Symbols (Apache 2.0)</string>
+    <string name="profile_reset">Reset app</string>
+    <string name="profile_reset_title">Reset WithdrawWise?</string>
+    <string name="profile_reset_body">This deletes every logged withdrawal and your profile. It cannot be undone.</string>
+    <string name="profile_reset_confirm">Delete everything</string>
+
+    <!-- Map -->
+    <string name="map_search_hint">Search ATMs, banks, areas</string>
+    <string name="map_search_empty">No ATMs match your search.</string>
+    <string name="map_filter_all">All</string>
+    <string name="map_filter_free">Free for me</string>
+    <string name="map_filter_low">Low fee</string>
+    <string name="map_filter_24h" translatable="false">24/7</string>
+    <string name="map_fees_this_month">Fees this month</string>
+    <string name="map_nearest_free">Nearest free</string>
+    <string name="map_my_location">My location</string>
+    <string name="map_key_missing_title">Map tiles unavailable</string>
+    <string name="map_key_missing_body">This build has no Google Maps key. Add MAPS_API_KEY to local.properties to load the map. Search, filters and ATM details still work.</string>
+
+    <!-- ATM detail -->
+    <string name="atm_fee_label">Fee for a %1$s withdrawal</string>
+    <string name="atm_fee_no_bank">Pick your bank in Profile to see your fee.</string>
+    <string name="atm_fee_own_bank">Your own %1$s ATM, no fee.</string>
+    <string name="atm_fee_partner">Partner network, no fee with your %1$s card.</string>
+    <string name="atm_fee_other_bank">Charged by %1$s for using another bank\'s ATM.</string>
+    <string name="atm_fee_with_surcharge">%1$s fee plus a %2$s operator surcharge.</string>
+    <string name="atm_open_24h">Open 24/7</string>
+    <string name="atm_limited_hours">Limited hours</string>
+    <string name="atm_contactless">Contactless</string>
+    <string name="atm_tip_title">Save %1$s</string>
+    <string name="atm_tip_body">%1$s is free for you, %2$s away.</string>
+    <string name="atm_tip_show">Show</string>
+    <string name="atm_navigate">Navigate</string>
+    <string name="atm_log">Log withdrawal</string>
+
+    <!-- Log withdrawal -->
+    <string name="log_title">Log withdrawal</string>
+    <string name="log_edit_title">Edit withdrawal</string>
+    <string name="log_amount_too_high">Maximum is %1$d € per withdrawal.</string>
+    <string name="log_fee">Fee</string>
+    <string name="log_total">Total from your account</string>
+    <string name="log_confirm">Log %1$s</string>
+    <string name="log_delete">Delete withdrawal</string>
+    <string name="picker_title">Where did you withdraw?</string>
+    <string name="picker_subtitle">Cheapest ATMs for your card come first.</string>
+    <string name="map_logged">Logged %1$s · fee %2$s</string>
+
+    <!-- History -->
+    <string name="history_deleted">Withdrawal deleted</string>
+    <string name="history_log_first">Log a withdrawal</string>
+    <string name="history_find_atm">Find an ATM on the map</string>
+    <string name="history_load_sample">Load sample data</string>
+    <string name="history_log">Log</string>
+    <string name="history_this_month_withdrawn">Withdrawn this month</string>
+    <string name="history_this_month_fees">Fees this month</string>
+    <string name="history_month_summary">%1$s · %2$s fees</string>
+    <string name="history_fee">−%1$s fee</string>
+
+    <!-- Insights -->
+    <string name="period_week">Week</string>
+    <string name="period_month">Month</string>
+    <string name="period_year">Year</string>
+    <string name="period_this_week">the last 7 days</string>
+    <string name="period_this_month">this month</string>
+    <string name="period_this_year">this year</string>
+    <string name="period_previous_week">the week before</string>
+    <string name="period_previous_month">last month</string>
+    <string name="period_previous_year">last year</string>
+    <string name="insights_fees_paid">Fees paid %1$s</string>
+    <string name="insights_less_than">%1$s less than %2$s</string>
+    <string name="insights_more_than">%1$s more than %2$s</string>
+    <string name="insights_same_as">Same as %1$s</string>
+    <string name="insights_no_previous">Nothing logged %1$s</string>
+    <string name="insights_withdrawn">Withdrawn</string>
+    <string name="insights_fees">Fees</string>
+    <string name="insights_withdrawals">Withdrawals</string>
+    <string name="insights_free_share">Free withdrawals</string>
+    <string name="insights_average">Average</string>
+    <string name="insights_trend">Trend</string>
+    <string name="insights_avoidable_title">%1$s could have been saved</string>
+    <plurals name="insights_avoidable_body">
+        <item quantity="one">%1$d withdrawal had a free ATM within %2$d m.</item>
+        <item quantity="other">%1$d withdrawals had a free ATM within %2$d m.</item>
+    </plurals>
+    <string name="insights_all_free_title">Every withdrawal was free</string>
+    <string name="insights_smart_title">No avoidable fees</string>
+    <string name="insights_smart_body">There was no free ATM nearby whenever you paid a fee. Nice planning!</string>
+    <string name="insights_top_atms">Your top ATMs</string>
+    <plurals name="insights_visits">
+        <item quantity="one">%d visit</item>
+        <item quantity="other">%d visits</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="notification_channel_name">Fee summaries</string>
+    <string name="notification_channel_description">Weekly and monthly summaries of your withdrawals and fees.</string>
+    <string name="notification_weekly_title">Your week in withdrawals</string>
+    <string name="notification_monthly_title">%1$s in review</string>
+    <plurals name="notification_body">
+        <item quantity="one">You withdrew %1$s in %2$d withdrawal and paid %3$s in fees. %4$d %% was free.</item>
+        <item quantity="other">You withdrew %1$s in %2$d withdrawals and paid %3$s in fees. %4$d %% were free.</item>
+    </plurals>
+    <plurals name="notification_body_free">
+        <item quantity="one">You withdrew %1$s in %2$d withdrawal and paid no fees at all. Nice!</item>
+        <item quantity="other">You withdrew %1$s in %2$d withdrawals and paid no fees at all. Nice!</item>
+    </plurals>
+    <string name="profile_preview_notification">Send a preview</string>
+    <string name="profile_preview_notification_body">Shows this month\'s summary right now.</string>
+    <string name="profile_notifications_blocked">Notifications are blocked</string>
+    <string name="profile_notifications_blocked_body">Allow them to receive your summaries.</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_language_body">Show WithdrawWise in English or Slovenian.</string>
 </resources>

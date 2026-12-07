@@ -1,0 +1,8 @@
+# Copy the lines you need into local.properties (git-ignored). Never commit real keys.
+
+# Android SDK location. Android Studio writes this for you.
+# sdk.dir=/path/to/Android/Sdk
+
+# Google Maps SDK for Android key. Optional: without it the map shows a notice instead of tiles.
+# Restrict the key to package io.github.itslanmi.withdrawwise and your signing SHA-1 (see docs/DEVELOPMENT.md).
+# MAPS_API_KEY=your-maps-api-key
