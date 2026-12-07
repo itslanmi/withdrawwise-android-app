@@ -1,145 +1,182 @@
 <div align="center">
 
-# 💸 WithdrawWise
+<img src="docs/banner.png" alt="WithdrawWise: every ATM in Ljubljana, coloured by what it costs with your card" width="100%" />
+
+# WithdrawWise
 
 **Withdraw smarter. Keep your fees.**
 
-See what every ATM in Ljubljana costs with *your* card, jump to the nearest free one,<br/>
-log your withdrawals in two taps and find out how much you could have saved.
+An Android app that shows what every ATM in Ljubljana costs with *your* card, takes you to the nearest free one,
+logs your withdrawals in two taps and tells you how much you could have saved.
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/minSdk-31-3DDC84?logo=android&logoColor=white)
 [![CI](https://github.com/itslanmi/withdrawwise-android-app/actions/workflows/ci.yml/badge.svg)](https://github.com/itslanmi/withdrawwise-android-app/actions/workflows/ci.yml)
 
+[Features](#features) · [How fees work](#how-fees-work) · [Tech](#tech-stack) · [Getting started](#getting-started) · [Docs](#documentation)
+
 </div>
 
-<p align="center">
-  <img src="docs/screenshots/01-welcome.png" width="200" alt="Welcome screen" />
-  <img src="docs/screenshots/02-atm-detail.png" width="200" alt="ATM detail with fee and savings tip" />
-  <img src="docs/screenshots/04-history.png" width="200" alt="Withdrawal history" />
-  <img src="docs/screenshots/05-insights.png" width="200" alt="Insights" />
-</p>
-<p align="center">
-  <img src="docs/screenshots/01b-pick-bank.png" width="200" alt="Pick your bank" />
-  <img src="docs/screenshots/03-log-withdrawal.png" width="200" alt="Log a withdrawal" />
-  <img src="docs/screenshots/07-insights-dark.png" width="200" alt="Insights in dark mode" />
-  <img src="docs/screenshots/08-profile-dark.png" width="200" alt="Profile in dark mode" />
-</p>
-
 ---
 
-## ✨ Features
+## The problem
 
-### 🗺️ Map-first, colour-coded ATMs
-- Full-screen Google Map of Ljubljana with **pins coloured by what each ATM costs you**: 🟢 free, 🟠 low fee, 🔴 expensive.
-- Accent-insensitive search ("presern" finds *Prešernov trg*) and filters: *Free for me*, *Low fee*, *24/7*.
-- **Nearest free** jumps straight to the closest ATM that is free with your card.
-- Tap a pin for the exact fee for a 50 € withdrawal and *why* (own bank, partner network, your bank's fee, operator surcharge), plus walking directions.
-- 💡 *"Save 3,95 € — NLB Nama is free for you, 330 m away."*
+Taking cash out of the "wrong" ATM can cost a few euros each time. Whether an ATM is free depends on your
+card's bank, its partner banks and whether the operator adds a surcharge, and none of that shows on a map.
+WithdrawWise works it out for every ATM and colours the map accordingly.
 
-### 🧾 Log and history
-- Log a withdrawal from the map or from History in two taps: quick amounts (20/50/100/200 €) with a **live fee preview**.
-- History grouped by month with totals, swipe-to-delete with undo, and tap to edit.
+## Features
+
+### 🗺️ A map coloured by your fees
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/map.png" alt="Map with colour-coded ATM pins" /></td>
+    <td width="25%"><img src="docs/screenshots/atm-detail.png" alt="ATM detail sheet with fee breakdown and savings tip" /></td>
+    <td width="25%"><img src="docs/screenshots/map-search.png" alt="Accent-insensitive search" /></td>
+    <td width="25%"><img src="docs/screenshots/nearest-free.png" alt="Nearest free ATM" /></td>
+  </tr>
+  <tr>
+    <td>Every pin shows <b>your</b> cost: 🟢 free, 🟠 up to 1,50 €, 🔴 more.</td>
+    <td>Tap a pin to see the exact fee, <i>why</i> you pay it, and a free ATM nearby.</td>
+    <td>Search ignores accents: <code>presern</code> finds <i>Prešernov trg</i>.</td>
+    <td><b>Nearest free</b> opens the closest ATM that costs you nothing.</td>
+  </tr>
+</table>
+
+### 🧾 Log withdrawals and see your history
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/log-picker.png" alt="ATM picker sorted by fee" /></td>
+    <td width="25%"><img src="docs/screenshots/log-sheet.png" alt="Log a withdrawal with live fee preview" /></td>
+    <td width="25%"><img src="docs/screenshots/history.png" alt="History grouped by month" /></td>
+    <td width="25%"><img src="docs/screenshots/history-undo.png" alt="Swipe to delete with undo" /></td>
+  </tr>
+  <tr>
+    <td>Pick the ATM. The cheapest ones for your card are listed first.</td>
+    <td>Quick amounts and a live fee preview before you save.</td>
+    <td>Grouped by month, with what you withdrew and paid in fees.</td>
+    <td>Swipe to delete, with undo. Tap a row to edit it.</td>
+  </tr>
+</table>
 
 ### 📊 Insights
-- Week / month / year views: fees paid compared with the previous period, total withdrawn, share of free withdrawals, average withdrawal.
-- Animated trend chart for amounts withdrawn or fees paid.
-- **Avoidable fees:** how much you paid at ATMs that had a free one within 500 m.
-- Your most-used ATMs.
 
-### 🔔 Summaries
-- Weekly (Mondays) and monthly (1st) notifications with your totals. Tapping one opens Insights.
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/insights.png" alt="Insights: fees this month compared with last month" /></td>
+    <td width="25%"><img src="docs/screenshots/insights-trends.png" alt="Trend chart, avoidable fees and top ATMs" /></td>
+    <td width="25%"><img src="docs/screenshots/notification.png" alt="Monthly summary notification" /></td>
+    <td width="25%"><img src="docs/screenshots/insights-dark.png" alt="Insights in dark mode" /></td>
+  </tr>
+  <tr>
+    <td>Fees for the week, month or year, compared with the period before.</td>
+    <td><b>Avoidable fees</b>: what you paid when a free ATM was within 500 m.</td>
+    <td>Weekly and monthly summary notifications that open Insights.</td>
+    <td>Light and dark themes designed together.</td>
+  </tr>
+</table>
 
-### 🎨 Polish
-- Custom Material 3 design system inspired by Ljubljana's city apps: Poppins, soft cards, black pill buttons, floating nav bar.
-- **Light and dark** themes designed together, with an in-app theme switch.
-- 🇬🇧 English and 🇸🇮 Slovenian, with per-app language selection.
-- Adaptive and themed launcher icon, splash screen, predictive back.
+### ✨ Also included
 
-> **Demo data:** banks, ATM locations and fees are *illustrative* and bundled as JSON in
-> [`app/src/main/assets/seed`](app/src/main/assets/seed). They do not reflect any bank's real price list.
+- **Onboarding** in three steps: pick your bank, set your name and grant permissions.
+- **Light, dark or system theme**, with dark map tiles that match.
+- **English and Slovenian**, chosen per app (Android 13+), with correct Slovenian plurals.
+- **Adaptive themed launcher icon**, splash screen and predictive back gesture.
+- **Works without a Maps key.** Search, details, history and insights all run on bundled data.
 
----
+👉 The full tour, with every screen, is in [**docs/FEATURES.md**](docs/FEATURES.md).
 
-## 🏗️ Architecture
+> **Demo data.** Banks, fees and ATM locations are *illustrative* and bundled as JSON in
+> [`app/src/main/assets/seed`](app/src/main/assets/seed). They are not any bank's real price list.
 
-```mermaid
-flowchart LR
-    subgraph app [":app — Android"]
-        UI["Compose screens<br/>(Map · History · Insights · Profile)"] --> VM["ViewModels<br/>(StateFlow)"]
-        VM --> Repo["Repositories<br/>Room · DataStore · JSON assets"]
-        Worker["WorkManager<br/>SummaryWorker"] --> Repo
-    end
-    subgraph domain [":domain — pure Kotlin"]
-        Fee["FeeCalculator"]
-        Ins["InsightsCalculator"]
-        Log["WithdrawalLogger"]
-        Plan["SummaryPlanner"]
-    end
-    VM --> domain
-    Worker --> domain
-    Repo -.implements.-> domain
+## How fees work
+
+```
+fee = issuer fee (your bank, waived at its own and partner ATMs)
+    + operator surcharge (e.g. Euronet's 2,95 € for foreign cards)
 ```
 
-- **`:domain`** is plain Kotlin/JVM with no Android dependencies: money as cents, fee rules, the fee engine, insights maths and use cases. It is fully unit tested.
-- **`:app`** contains a single Activity, Navigation Compose with type-safe routes, Hilt for dependency injection, Room for withdrawals, DataStore for the profile, and WorkManager for summaries.
+| Your card | ATM | You pay | Why |
+|---|---|---|---|
+| OTP | OTP Kongresni trg | **Free** | Your own bank |
+| Sparkasse | Addiko | **Free** | Partner network |
+| OTP | NLB Nama | **1,20 €** | OTP's fee for other banks' ATMs |
+| OTP | Euronet Prešernov trg | **4,15 €** | 1,20 € OTP fee + 2,95 € Euronet surcharge |
 
-| Area | Tech |
+The fee engine is plain Kotlin with full unit tests. [**docs/FEE_MODEL.md**](docs/FEE_MODEL.md) covers the rules,
+rounding, tiers and the "avoidable fee" calculation.
+
+## Tech stack
+
+| Area | Choice |
 |---|---|
-| UI | Jetpack Compose, Material 3, custom theme, Poppins, Material Symbols Rounded |
+| Language | Kotlin 2.4 (100 %) |
+| UI | Jetpack Compose, Material 3, a custom design system, Poppins font, Material Symbols icons |
+| Navigation | Navigation Compose with type-safe `@Serializable` routes |
 | Maps and location | Google Maps Compose, custom JSON map styles, Fused Location Provider |
-| State | ViewModel, Kotlin Coroutines and `StateFlow` |
-| DI | Hilt (KSP) |
-| Storage | Room, DataStore Preferences, kotlinx.serialization (seed data) |
-| Background | WorkManager with Hilt workers |
-| Quality | JUnit, Spotless + ktlint (with Compose rules), Android Lint, GitHub Actions |
-| Build | Gradle 9, AGP 9 (built-in Kotlin), Kotlin 2.4, R8 |
+| State | `ViewModel` + Kotlin Coroutines + `StateFlow` (unidirectional data flow) |
+| Dependency injection | Hilt (KSP) |
+| Storage | Room (withdrawals), DataStore (profile), kotlinx.serialization (seed JSON) |
+| Background work | WorkManager with Hilt workers |
+| Quality | JUnit, Spotless + ktlint with Compose rules, Android Lint, GitHub Actions |
+| Build | Gradle 9, AGP 9, R8 minification for release |
 
----
+The app is split into two Gradle modules:
 
-## 🛠️ Getting started
+```
+:domain   pure Kotlin, no Android: money, fee rules, fee engine, insights maths, use cases (unit tested)
+:app      Android: Compose screens, ViewModels, Room, DataStore, Maps, WorkManager, Hilt wiring
+```
 
-**Requirements:** Android Studio (latest stable) or JDK 17+, and the Android SDK (platform 37).
+Architecture, data flow and the reasons behind each choice are in [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md).
 
-1. Clone the repo and open it in Android Studio.
-2. Get a free [Google Maps SDK for Android](https://developers.google.com/maps/documentation/android-sdk/get-api-key) key.
-3. Add it to `local.properties` in the project root (this file is git-ignored):
-   ```properties
-   MAPS_API_KEY=AIza...
-   ```
-   Or export `MAPS_API_KEY` as an environment variable. Without a key the app still runs: search, filters, ATM details, history and insights all work, and the map shows a notice instead of tiles.
-4. Run the `app` configuration, or build from the command line:
-   ```bash
-   ./gradlew assembleDebug
-   ```
-5. To try every screen immediately, open **History → Load sample data**.
+## Getting started
 
-| Task | What it does |
+**You need** Android Studio (latest stable) or JDK 17+ with the Android SDK (platform 37).
+
+```bash
+git clone https://github.com/itslanmi/withdrawwise-android-app.git
+cd withdrawwise-android-app
+# Optional: add MAPS_API_KEY=... to local.properties (see local.properties.example)
+./gradlew installDebug   # builds and installs on a running emulator or device
+```
+
+In the app, **History → Load sample data** fills every screen with realistic data.
+
+| Command | What it does |
 |---|---|
-| `./gradlew test` | Unit tests (`:domain` and `:app`) |
+| `./gradlew test` | Unit tests for `:domain` and `:app` |
 | `./gradlew spotlessApply` | Formats Kotlin with ktlint |
-| `./gradlew lintDebug` | Android lint |
-| `./gradlew assembleRelease` | Minified release APK (debug-signed unless a keystore is configured) |
+| `./gradlew lintDebug` | Android Lint |
+| `./gradlew assembleRelease` | Minified release APK |
 
-### CI and releases
-- Every push and pull request runs formatting, unit tests, lint and a debug build ([`ci.yml`](.github/workflows/ci.yml)).
-- Pushing a tag like `v1.0.0` builds a minified APK and attaches it to a GitHub Release ([`release.yml`](.github/workflows/release.yml)). Optional signing secrets are documented in the workflow.
+Setting up the Maps key, using the emulator, signing and releases: [**docs/DEVELOPMENT.md**](docs/DEVELOPMENT.md).
 
----
+## Documentation
 
-## 🗺️ Roadmap
+| Doc | What's inside |
+|---|---|
+| [FEATURES.md](docs/FEATURES.md) | Screen-by-screen tour with screenshots |
+| [FEE_MODEL.md](docs/FEE_MODEL.md) | Fee rules, worked examples, seed data format, adding ATMs |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md) | Modules, layers, data flow, persistence, background work, testing |
+| [DESIGN.md](docs/DESIGN.md) | Design system: colours, type, components, dark mode, localisation |
+| [DEVELOPMENT.md](docs/DEVELOPMENT.md) | Setup, Maps key, emulator, CI, releases and signing, troubleshooting |
+
+## Roadmap
+
 - Live ATM data from OpenStreetMap and more Slovenian cities
 - Real fee tables per bank
-- Home-screen widget showing this month's fees
+- Home-screen widget with this month's fees
 - CSV export
 - Compose UI and screenshot tests
 
----
+## Credits
 
-## 🙌 Credits
-
-Built by **Milan Momcilovic**. It started as a project at the Faculty of Electrical Engineering and Computer Science, University of Maribor, and was rebuilt as a modern Compose app.
+Built by **Milan Momcilovic**. It started as a faculty project at FERI, University of Maribor, and was
+rebuilt as a modern Compose app.
 
 - Font: [Poppins](https://fonts.google.com/specimen/Poppins) (SIL Open Font License 1.1)
 - Icons: [Material Symbols Rounded](https://fonts.google.com/icons) (Apache License 2.0)
