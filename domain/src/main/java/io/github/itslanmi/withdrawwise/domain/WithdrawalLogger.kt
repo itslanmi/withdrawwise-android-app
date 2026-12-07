@@ -62,11 +62,15 @@ constructor(
         val (free, paid) = atms.partition { calculator.isFree(cardBankId, it) }
         val amounts = listOf(20, 30, 40, 50, 50, 60, 80, 100, 100, 150, 200)
         val now = clock.instant()
-        repeat(count) {
+        val today = now.atZone(clock.zone).toLocalDate()
+        // The first few land in the current week and month, so "this week" and "this month" are never empty.
+        val recentWindow = minOf(RECENT_WINDOW_DAYS, today.dayOfMonth.toLong())
+        repeat(count) { index ->
             val pool = if (free.isNotEmpty() && (paid.isEmpty() || random.nextFloat() < 0.6f)) free else paid
             val atm = pool[random.nextInt(pool.size)]
-            // A random day in the last six months, at a plausible time between 08:00 and 21:59.
-            val day = now.atZone(clock.zone).toLocalDate().minusDays(random.nextLong(0, 180))
+            // A random day in the window, at a plausible time between 08:00 and 21:59.
+            val window = if (index < RECENT_SAMPLES) recentWindow else SAMPLE_WINDOW_DAYS
+            val day = today.minusDays(random.nextLong(0, window))
             val time = LocalTime.of(random.nextInt(8, 22), random.nextInt(0, 60))
             val timestamp = minOf(day.atTime(time).atZone(clock.zone).toInstant(), now)
             val amount = Money.euros(amounts[random.nextInt(amounts.size)])
@@ -102,3 +106,7 @@ constructor(
         )
     }
 }
+
+private const val SAMPLE_WINDOW_DAYS = 180L
+private const val RECENT_WINDOW_DAYS = 7L
+private const val RECENT_SAMPLES = 3

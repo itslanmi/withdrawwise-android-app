@@ -31,13 +31,14 @@ class WithdrawalLoggerTest {
 
     private val now = Instant.parse("2026-11-27T10:00:00Z")
     private val repo = FakeWithdrawals()
-    private val logger =
-        WithdrawalLogger(
-            directory = FakeDirectory(listOf(home, other), listOf(ownAtm, otherAtm)),
-            preferences = FakePreferences(UserPreferences(onboardingComplete = true, bankId = "home")),
-            withdrawals = repo,
-            clock = Clock.fixed(now, ZoneOffset.UTC)
-        )
+    private val logger = loggerAt(now)
+
+    private fun loggerAt(instant: Instant) = WithdrawalLogger(
+        directory = FakeDirectory(listOf(home, other), listOf(ownAtm, otherAtm)),
+        preferences = FakePreferences(UserPreferences(onboardingComplete = true, bankId = "home")),
+        withdrawals = repo,
+        clock = Clock.fixed(instant, ZoneOffset.UTC)
+    )
 
     @Test
     fun `free withdrawal has no fee and no alternative`() = runTest {
@@ -72,6 +73,28 @@ class WithdrawalLoggerTest {
         assertEquals(20, items.size)
         assertTrue(items.all { it.timestamp <= now && it.timestamp >= now.minusSeconds(181L * 24 * 3600) })
         assertTrue(items.any { it.fee.isZero } && items.any { it.fee.isPositive })
+    }
+
+    @Test
+    fun `sample data always includes withdrawals from this week and month`() = runTest {
+        // Holds for every seed, not only the default one.
+        (0 until 50).forEach { seed ->
+            repo.deleteAll()
+            logger.loadSampleData(count = 20, seed = seed)
+            val weekStart = now.minusSeconds(7L * 24 * 3600)
+            val recent = repo.items.value.filter { it.timestamp > weekStart }
+            assertTrue("seed $seed", recent.size >= 3)
+            assertTrue("seed $seed", recent.all { it.timestamp.atZone(ZoneOffset.UTC).monthValue == 11 })
+        }
+    }
+
+    @Test
+    fun `on the first of the month recent samples stay in the new month`() = runTest {
+        val firstOfMonth = Instant.parse("2026-12-01T21:00:00Z")
+        loggerAt(firstOfMonth).loadSampleData(count = 10)
+        val december = repo.items.value.filter { it.timestamp.atZone(ZoneOffset.UTC).monthValue == 12 }
+        assertTrue(december.size >= 3)
+        assertTrue(repo.items.value.all { it.timestamp <= firstOfMonth })
     }
 }
 
