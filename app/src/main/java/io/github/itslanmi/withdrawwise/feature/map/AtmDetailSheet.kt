@@ -39,7 +39,6 @@ import io.github.itslanmi.withdrawwise.ui.components.BankMonogram
 import io.github.itslanmi.withdrawwise.ui.components.CircleIconButton
 import io.github.itslanmi.withdrawwise.ui.components.IconTile
 import io.github.itslanmi.withdrawwise.ui.components.PillButton
-import io.github.itslanmi.withdrawwise.ui.components.PillStyle
 import io.github.itslanmi.withdrawwise.ui.components.WwCard
 import io.github.itslanmi.withdrawwise.ui.components.color
 import io.github.itslanmi.withdrawwise.ui.model.formatDistance
@@ -197,20 +196,28 @@ private fun AtmDetailContent(
         }
 
         Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            PillButton(
-                text = stringResource(R.string.atm_navigate),
-                onClick = {
-                    val location = atm.atm.location
-                    val destination = "${location.latitude},${location.longitude}"
-                    val uri = "https://www.google.com/maps/dir/?api=1&destination=$destination&travelmode=walking"
-                    context.startActivity(Intent(Intent.ACTION_VIEW, uri.toUri()))
-                },
-                style = if (onLogWithdrawal == null) PillStyle.Primary else PillStyle.Outline,
-                leadingIcon = R.drawable.ic_directions,
-                modifier = Modifier.weight(1f)
-            )
-            if (onLogWithdrawal != null) {
+        val navigate = {
+            val location = atm.atm.location
+            val destination = "${location.latitude},${location.longitude}"
+            val uri = "https://www.google.com/maps/dir/?api=1&destination=$destination&travelmode=walking"
+            context.startActivity(Intent(Intent.ACTION_VIEW, uri.toUri()))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (onLogWithdrawal == null) {
+                PillButton(
+                    text = stringResource(R.string.atm_navigate),
+                    onClick = navigate,
+                    leadingIcon = R.drawable.ic_directions,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
+                // Two labelled pills don't fit side by side on a phone, so Navigate becomes a round icon.
+                CircleIconButton(
+                    icon = R.drawable.ic_directions,
+                    contentDescription = stringResource(R.string.atm_navigate),
+                    onClick = navigate,
+                    size = 56.dp
+                )
                 PillButton(
                     text = stringResource(R.string.atm_log),
                     onClick = { onLogWithdrawal(atm.id) },

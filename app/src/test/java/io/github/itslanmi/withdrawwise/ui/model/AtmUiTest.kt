@@ -34,7 +34,15 @@ class AtmUiTest {
 
     @Test
     fun `distance formatting`() {
-        assertEquals("350 m", formatDistance(347.0))
-        assertEquals("1,2 km", formatDistance(1_234.0))
+        assertEquals("350 m", formatDistance(347.0))
+        assertEquals("1,2 km", formatDistance(1_234.0))
+        assertEquals("1,0 km", formatDistance(1_000.0))
+    }
+
+    @Test
+    fun `distance never contains a breakable space`() {
+        listOf(0.0, 5.0, 999.0, 1_000.0, 12_345.0).forEach { meters ->
+            assertFalse(formatDistance(meters).contains(' '))
+        }
     }
 }

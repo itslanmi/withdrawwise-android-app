@@ -39,12 +39,17 @@ fun buildAtmUis(atms: List<Atm>, banks: List<Bank>, cardBankId: String?, referen
     }
 }
 
-/** "350 m" below a kilometre, "1,2 km" above. */
+/**
+ * "350 m" below a kilometre, "1,2 km" above. The number and unit are joined by a no-break space so
+ * they never wrap onto separate lines.
+ */
 fun formatDistance(meters: Double): String = if (meters < 1_000) {
-    "${(meters / 10).roundToInt() * 10} m"
+    "${(meters / 10).roundToInt() * 10}${NO_BREAK_SPACE}m"
 } else {
-    String.format(Locale.forLanguageTag("sl-SI"), "%.1f km", meters / 1_000)
+    String.format(Locale.forLanguageTag("sl-SI"), "%.1f${NO_BREAK_SPACE}km", meters / 1_000)
 }
+
+private const val NO_BREAK_SPACE = ' '
 
 private fun String.normalizedForSearch(): String = Normalizer
     .normalize(this, Normalizer.Form.NFD)
